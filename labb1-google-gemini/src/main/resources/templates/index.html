@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gemini</title>
+</head>
+<body>
+
+<h1>Ask a question</h1>
+
+<form action="/ask" method="post">
+    <input type="text" name="prompt" placeholder="Enter your question here" required>
+    <button type="submit">Send</button>
+</form>
+
+<hr>
+
+<ul>
+    <li th:each="gemini : ${geminiList}">
+        <b>Question:</b> <span th:text="${gemini.question}"></span><br>
+        <b>Answer:</b> <span th:text="${gemini.answer}"></span>
+        <hr>
+    </li>
+</ul>
+
+</body>
+</html>
